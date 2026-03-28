@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>汽车移动动画</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  /* 页面背景 */
+  body {
+    width: 100vw;
+    height: 100vh;
+    background: #87CEEB;
+    overflow: hidden;
+  }
+
+  /* 汽车容器 + 动画 */
+  .car {
+    width: 60px;
+    height: 30px;
+    background: #ff3c38;
+    border-radius: 8px;
+    position: absolute;
+
+    /* 核心动画：移动 + 变大 */
+    animation: drive 8s linear infinite;
+  }
+
+  /* 车轮 */
+  .car::before,
+  .car::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #222;
+    border-radius: 50%;
+    bottom: -6px;
+  }
+  .car::before { left: 10px; }
+  .car::after { right: 10px; }
+
+  /* 动画关键帧：右上角 → 左下角 + 逐渐变大（越来越近） */
+  @keyframes drive {
+    0% {
+      /* 开始：右上角，很小 */
+      right: 0;
+      top: 0;
+      transform: scale(0.3);
+    }
+    100% {
+      /* 结束：左下角，很大 */
+      left: 0;
+      bottom: 0;
+      transform: scale(2.5);
+    }
+  }
+</style>
+</head>
+
+<body>
+  <div class="car"></div>
+</body>
+</html>
