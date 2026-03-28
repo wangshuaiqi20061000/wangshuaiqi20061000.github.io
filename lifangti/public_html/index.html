@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>3D渐变立方体</title>
+<style>
+body {
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #222;
+}
+
+.cube {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.face {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+}
+
+/* 正面 */
+.front {
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  transform: translate(0, 0);
+}
+
+/* 右面 */
+.right {
+  background: linear-gradient(45deg, #4facfe, #00f2fe);
+  transform: translate(120px, 0) skewY(-45deg);
+}
+
+/* 顶面 */
+.top {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  transform: translate(60px, -60px) skewX(-45deg);
+}
+</style>
+</head>
+<body>
+<div class="cube">
+  <div class="face front"></div>
+  <div class="face right"></div>
+  <div class="face top"></div>
+</div>
+</body>
+</html>
