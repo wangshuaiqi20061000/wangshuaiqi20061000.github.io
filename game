@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>汉诺塔·3D学习游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>汉诺塔 · 3D学习游戏</h1>
+        <div class="controls">
+            <div class="control-item">
+                <label for="disk-count">磁盘数量：</label>
+                <input type="range" id="disk-count" min="3" max="8" value="5">
+                <span id="disk-count-value">5</span>
+            </div>
+            <div class="control-item">
+                <span>移动步数：<span id="move-count">0</span></span>
+            </div>
+            <button id="reset-btn">重置游戏</button>
+            <button id="auto-solve-btn">自动求解</button>
+        </div>
+        <div id="warning" class="warning hidden">⚠️ 警告：不能把大圆盘放在小圆盘上！</div>
+        <div id="victory" class="victory hidden">
+<h2>恭喜你！完成啦！</h2>
+            <p>你用了 <span id="final-moves">0</span> 步完成了游戏！</p>
+        </div>
+        <div class="game-board">
+            <div class="peg" data-peg="0">
+                <div class="peg-top"></div>
+                <div class="peg-body"></div>
+                <div class="peg-label">A柱</div>
+            </div>
+            <div class="peg" data-peg="1">
+                <div class="peg-top"></div>
+                <div class="peg-body"></div>
+                <div class="peg-label">B柱</div>
+            </div>
+            <div class="peg" data-peg="2">
+                <div class="peg-top"></div>
+                <div class="peg-body"></div>
+                <div class="peg-label">C柱</div>
+            </div>
+            <div class="base"></div>
+        </div>
+    </div>
+&lt;b&gt;&lt;script src=&quot;script.js&quot;&gt;&lt;&#x2F;script&gt;&lt;&#x2F;b&gt;
+</body>
+</html>
